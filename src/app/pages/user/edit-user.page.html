@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Edit User</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="stacked">Username</ion-label>
+      <ion-input formControlName="username" type="text" placeholder="Username"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="userForm.get('username')?.invalid && userForm.get('username')?.touched">
+      Username wajib diisi dan minimal 3 karakter.
+    </ion-text>
+
+    <ion-item>
+      <ion-label position="stacked">Email</ion-label>
+      <ion-input formControlName="email" type="email" placeholder="Email"></ion-input>
+    </ion-item>
+    <ion-text color="danger" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+      Email harus valid.
+    </ion-text>
+
+    <ion-item>
+      <ion-label>Company ID</ion-label>
+      <ion-input formControlName="company_id" type="number" placeholder="ID Perusahaan"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Factory ID</ion-label>
+      <ion-input formControlName="factory_id" type="number" placeholder="ID Pabrik"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Aktif?</ion-label>
+      <ion-checkbox formControlName="is_active" slot="end"></ion-checkbox>
+    </ion-item>
+
+    <ion-button expand="block" type="submit" [disabled]="userForm.invalid">
+      Update User
+    </ion-button>
+  </form>
+</ion-content>
